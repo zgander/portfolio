@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: Inter, sans-serif;
+  color: #f1f0ff;
+  background: #11102a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #11102a;
+  --panel: #171637;
+  --ink: #f1f0ff;
+  --muted: #b2b0d0;
+  --quiet: #8987ab;
+  --accent: #a990ff;
+  --accent-bright: #c1adff;
+  --rule: #2a2850;
+  --rail-width: 40vw;
+  --content-width: 760px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 36px; }
+body { min-width: 320px; margin: 0; }
+body, button, a { font-family: Inter, sans-serif; }
+a { color: inherit; }
+::selection { color: var(--bg); background: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; }
+
+.portfolio-shell { min-height: 100vh; }
+.side-rail {
+  position: fixed;
+  z-index: 10;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: var(--rail-width);
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(42px, 8vh, 82px) 54px 52px max(44px, calc((100vw - var(--rail-width) - var(--content-width)) / 2));
+  background: var(--bg);
+}
+.sidebar-intro { max-width: 320px; }
+.kicker { margin: 0; color: var(--accent-bright); font-size: 10px; font-weight: 600; letter-spacing: .12em; line-height: 1.7; text-transform: uppercase; }
+.sidebar-intro h1 { margin: 21px 0 0; color: var(--ink); font-size: clamp(48px, 6vw, 76px); font-weight: 700; letter-spacing: -.075em; line-height: 1.02; overflow-wrap: anywhere; }
+.title-period { color: var(--accent); }
+.sidebar-intro__lead { margin: 17px 0 0; color: #d5d2ee; font-size: 21px; font-weight: 500; letter-spacing: -.025em; line-height: 1.55; }
+.sidebar-intro__body { max-width: 300px; margin: 13px 0 0; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.8; }
+.rail-nav { display: grid; gap: 8px; margin-top: clamp(50px, 9vh, 92px); }
+.rail-nav a { display: flex; align-items: center; gap: 15px; width: max-content; min-height: 40px; color: var(--quiet); font-size: 14px; font-weight: 600; letter-spacing: .02em; text-decoration: none; transition: color 160ms ease; }
+.rail-nav__indicator { display: block; width: 23px; height: 1px; background: #5a577f; transition: width 180ms ease, background 180ms ease; }
+.rail-nav a:hover, .rail-nav a.is-active { color: var(--ink); }
+.rail-nav a:hover .rail-nav__indicator, .rail-nav a.is-active .rail-nav__indicator { width: 42px; background: var(--accent); }
+.rail-nav a.is-active { font-weight: 700; }
+
+.portfolio-main { width: min(var(--content-width), calc(100% - var(--rail-width) - 120px)); margin-left: calc(var(--rail-width) + max(60px, (100vw - var(--rail-width) - var(--content-width)) / 2)); }
+.content-section { padding: 20px 0 70px; scroll-margin-top: 24px;}
+.content-section:first-child { padding-top: 92px; }
+.section-heading { margin-bottom: 28px; }
+.section-heading h2 { margin: 0; color: var(--ink); font-size: clamp(27px, 3vw, 36px); font-weight: 700; letter-spacing: -.055em; line-height: 1.15; }
+.experience-list, .project-list { display: grid; }
+.experience-item { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; padding: 23px 14px 24px 0; transition: background 160ms ease; }
+.experience-item:hover, .project-item:hover { background: rgb(255 255 255 / 2%); }
+.entry-period { margin: 3px 0 0; color: var(--quiet); font-size: 10px; font-weight: 600; line-height: 1.65; }
+.entry-company { margin: 0 0 7px; color: var(--accent-bright); font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.entry-copy h3, .education-item h3, .project-copy h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 650; letter-spacing: -.015em; }
+.entry-description { margin: 10px 0 0; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.75; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tag-list li { padding: 5px 8px; border-radius: 3px; background: #262247; color: var(--accent-bright); font-size: 9px; font-weight: 500; }
+
+.skills-list { margin: 0; }
+.skill-row { display: grid; grid-template-columns: minmax(190px, .8fr) 1.2fr; gap: 22px; align-items: baseline; padding: 16px 0; }
+.skill-row dt { color: var(--ink); font-size: 12px; font-weight: 600; }
+.skill-row dd { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; color: var(--muted); font-size: 11px; font-weight: 400; }
+.education-item { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; }
+.education-item h3 { margin-top: 3px; }
+.education-details { display: flex; flex-wrap: wrap; gap: 8px 17px; margin: 12px 0 0; padding: 0; color: var(--muted); font-size: 11px; list-style: none; }
+.project-item { padding: 21px 12px 23px 0; transition: background 160ms ease; }
+.project-copy > p:not(.entry-description) { margin: 8px 0 0; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.7; }
+.site-footer { padding: 24px 0 34px; color: var(--quiet); font-size: 10px; font-weight: 500; }
+
+@media (max-width: 1000px) {
+  :root { --rail-width: 66vw; }
+  .side-rail { padding-right: 34px; padding-left: 38px; }
+  .portfolio-main { width: calc(100% - var(--rail-width) - 80px); margin-left: calc(var(--rail-width) + 40px); }
+  .experience-item { grid-template-columns: 108px minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 700px) {
+  :root { --rail-width: 0px; }
+  .side-rail { position: relative; width: 100%; min-height: auto; padding: 54px 24px 24px; border: 0; }
+  .sidebar-intro { max-width: 520px; }
+  .sidebar-intro h1 { margin-top: 15px; font-size: clamp(48px, 12vw, 68px); }
+  .sidebar-intro__lead { margin-top: 10px; font-size: 16px; }
+  .sidebar-intro__body { margin-top: 8px; font-size: 12px; }
+  .rail-nav { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 25px; }
+  .rail-nav a { gap: 8px; min-height: 31px; font-size: 10px; }
+  .rail-nav__indicator { width: 12px; }
+  .rail-nav a:hover .rail-nav__indicator, .rail-nav a.is-active .rail-nav__indicator { width: 20px; }
+  .portfolio-main { width: calc(100% - 48px); margin: 0 24px; }
+  .section-heading h2 { font-size: 29px; }
+  .experience-item { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+  .entry-period { margin: 0; }
+  .skill-row { grid-template-columns: 1fr; gap: 9px; padding: 14px 0; }
+  .skill-row dd { gap: 7px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

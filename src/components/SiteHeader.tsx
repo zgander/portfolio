@@ -1,20 +1,12 @@
-const links = [
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
-  { href: '#projects', label: 'Projects' },
-]
+type SectionLink = { id: string; label: string }
 
-export function SiteHeader() {
-  return (
-    <header className="site-header">
-      <nav className="site-nav" aria-label="Main navigation">
-        {links.map(({ href, label }) => (
-          <a key={href} href={href}>
-            {label}
-          </a>
-        ))}
-      </nav>
-    </header>
-  )
+export function SiteHeader({ sections, active }: { sections: SectionLink[]; active: string }) {
+  return <>
+    <a className="skip-link" href="#experience">Skip to content</a>
+    <nav className="section-nav" aria-label="Portfolio sections">
+      {sections.map(({ id, label }) => <a href={`#${id}`} key={id} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}>
+        <span className="nav-rule" aria-hidden="true" /><span>{label}</span>
+      </a>)}
+    </nav>
+  </>
 }
